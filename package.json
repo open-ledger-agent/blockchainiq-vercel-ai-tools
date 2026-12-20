@@ -1,0 +1,5 @@
+{"name":"blockchainiq-vercel-ai-tools","version":"1.0.0","type":"module","license":"MIT",
+"description":"Vercel AI SDK tools for Blockchain IQ x402 paid market data (Happy Holidays Build Contest, Vercel AI SDK slot)",
+"main":"src/index.js","scripts":{"test":"node test/guard.test.js","demo:unpaid":"node src/demo-unpaid.js"},
+"dependencies":{"@x402/evm":"^2.0.0","@x402/fetch":"^2.0.0","ai":"^5.0.0","viem":"^2.0.0","zod":"^3.23.0"},
+"engines":{"node":">=18"}}

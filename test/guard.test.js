@@ -1,0 +1,10 @@
+import assert from "node:assert";
+import { validateQuote, BIQ_PAY_TO, BASE_USDC } from "../src/guard.js";
+const url = "https://www.blockchainiq.co/api/x402/v1/brief";
+const good = { scheme:"exact", network:"eip155:8453", asset:BASE_USDC, payTo:BIQ_PAY_TO, amount:"10000" };
+assert.equal(validateQuote(url, good), null);
+assert.ok(validateQuote(url, {...good, amount:"10001"}), "over cap refused");
+assert.ok(validateQuote(url, {...good, payTo:"0x0000000000000000000000000000000000000000"}), "wrong payTo refused");
+assert.ok(validateQuote(url, {...good, network:"eip155:1"}), "wrong network refused");
+assert.ok(validateQuote("https://evil.example/x", good), "non-allowlisted refused");
+console.log("guard tests: 5/5 PASS");
